@@ -10,3 +10,12 @@ board-2.json
 generic.bin
 # boot-splash product
 /userspace/boot-splash/book4-splash
+# out-of-tree EC driver build products
+/driver/samsung-galaxybook-ec/*.o
+/driver/samsung-galaxybook-ec/*.ko
+/driver/samsung-galaxybook-ec/*.mod
+/driver/samsung-galaxybook-ec/*.mod.c
+/driver/samsung-galaxybook-ec/.*.cmd
+/driver/samsung-galaxybook-ec/.module-common.o
+/driver/samsung-galaxybook-ec/Module.symvers
+/driver/samsung-galaxybook-ec/modules.order

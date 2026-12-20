@@ -38,7 +38,6 @@ else
   echo "  (no sound card yet: after the first boot with the port's DTB, run install.sh again for the UCM long-name file)"
 fi
 echo "network:"
-put 644 network/iwd-main.conf               /etc/iwd/main.conf
 put 644 network/wifi-backend.conf           /etc/NetworkManager/conf.d/wifi-backend.conf
 echo "audio (per-user PipeWire/WirePlumber config for the invoking user):"
 U=${SUDO_USER:-$USER}; H=$(getent passwd "$U" | cut -d: -f6)
@@ -69,11 +68,14 @@ rm -f "$D/usr/lib/systemd/system-sleep/book4-battery"
 command -v earlyoom >/dev/null || echo "note: install the earlyoom package for the memory guard"
 [ -f /usr/lib/ladspa/fast_lookahead_limiter_1913.so ] || echo "note: install swh-plugins; the speaker limiter needs it"
 command -v i2ctransfer >/dev/null || echo "note: install i2c-tools; the charging daemon needs i2ctransfer/i2cget/i2cset"
+command -v wpa_supplicant >/dev/null || echo "note: install wpa_supplicant for NetworkManager Wi-Fi / eduroam"
 systemctl daemon-reload
 udevadm control --reload
 sysctl -q --system
 systemd-tmpfiles --create /etc/tmpfiles.d/mglru.conf
 systemctl enable --now zram-swap.service book4-pd-charge.service
+command -v NetworkManager >/dev/null && systemctl enable --now NetworkManager.service
+command -v wpa_supplicant >/dev/null && systemctl enable --now wpa_supplicant.service
 command -v earlyoom >/dev/null && systemctl enable --now earlyoom.service
 echo "done. Log out and in (or restart pipewire/wireplumber) for the audio and camera config."
 echo "Rebuild the initramfs to include the qcom_battmgr blacklist."
